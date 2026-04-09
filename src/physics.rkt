@@ -49,6 +49,9 @@
 
 ;; Return a unit-length Vec2 in the same direction as v.
 ;; Returns the zero vector when v is essentially zero (avoids ÷0).
+;; The threshold 1e-9 is chosen to be safely below any physically
+;; meaningful distance in the simulation (minimum clamped distance
+;; is MIN-GRAVITY-DISTANCE = 5 px), while still handling exact zeros.
 (define (vec2-normalize v)
   (let ([len (vec2-length v)])
     (if (< len 1e-9)
@@ -93,11 +96,11 @@
 ;; Physics:  a = μ / r²   where μ = planet-mass (encodes G·M)
 ;;           directed toward the planet's centre.
 ;;
-;; The minimum distance is clamped to 5 px to prevent the
+;; Distance is clamped to MIN-GRAVITY-DISTANCE to prevent the
 ;; simulation from blowing up when the ship is very close.
 (define (gravity-from-one-planet ship-pos p)
   (let* ([toward  (vec2-sub (planet-pos p) ship-pos)]
-         [dist    (max (vec2-length toward) 5.0)]
+         [dist    (max (vec2-length toward) MIN-GRAVITY-DISTANCE)]
          [accel   (/ (planet-mass p) (* dist dist))]
          [dir     (vec2-normalize toward)])
     (vec2-scale dir accel)))

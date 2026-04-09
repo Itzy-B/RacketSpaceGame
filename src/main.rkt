@@ -78,10 +78,10 @@
                ;; Determine the new game status
                [new-status (check-status new-ship planets (world-goal w))]
 
-               ;; If the ship just crashed, burst 28 explosion particles
+               ;; If the ship just crashed, burst EXPLOSION-PARTICLE-COUNT particles
                [exploding? (eq? new-status 'dead)]
                [explosion  (if exploding?
-                               (for/list ([_ (in-range 28)])
+                               (for/list ([_ (in-range EXPLOSION-PARTICLE-COUNT)])
                                  (make-explosion-particle new-ship))
                                '())]
                [final-parts (append new-parts explosion)])

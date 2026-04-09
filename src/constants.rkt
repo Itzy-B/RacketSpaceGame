@@ -32,14 +32,25 @@
 (define FUEL-BURN   1)  ; fuel consumed per tick of thrust
 
 ;; ---- Particles ----------------------------------------------
-(define PARTICLE-LIFE       30)  ; ticks a particle lives
-(define PARTICLES-PER-TICK   3)  ; exhaust particles emitted per tick
-(define PARTICLE-EXIT-SPEED  2.0); base speed of an exhaust particle
-(define PARTICLE-SPREAD      0.5); lateral randomness in exit direction
+(define PARTICLE-LIFE            30)  ; ticks an exhaust particle lives
+(define PARTICLES-PER-TICK        3)  ; exhaust particles emitted per tick
+(define PARTICLE-EXIT-SPEED     2.0)  ; base speed of an exhaust particle
+(define PARTICLE-SPREAD         0.5)  ; lateral randomness in exit direction
+(define SHIP-NOZZLE-OFFSET     12.0)  ; px behind ship centre where exhaust spawns
+(define EXPLOSION-PARTICLE-COUNT 28)  ; debris particles on a crash
+(define EXPLOSION-LIFETIME-MULT   2)  ; explosion particles live this many times longer
 
 ;; ---- Goal ---------------------------------------------------
-(define GOAL-RADIUS  22)    ; how close the ship must get to win
-(define PULSE-SPEED  0.07)  ; radians per tick for the pulsing animation
+(define GOAL-RADIUS      22)    ; how close the ship must get to win
+(define PULSE-SPEED    0.07)    ; radians per tick for the pulsing animation
+(define PULSE-AMPLITUDE  6.0)   ; pixels added/removed by the pulse sine wave
+
+;; ---- Fuel ---------------------------------------------------
+(define FUEL-WARNING-THRESHOLD 0.25)  ; fuel fraction below which bar turns red
+
+;; ---- Physics Stability --------------------------------------
+(define MIN-GRAVITY-DISTANCE 5.0)  ; minimum r (px) used in a = μ/r² to prevent
+                                    ; numerical blow-up when the ship is very close
 
 ;; ---- Levels / Stars -----------------------------------------
 (define NUM-LEVELS 5)    ; total number of levels in the game

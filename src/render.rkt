@@ -25,7 +25,9 @@
 
 ;; Exclude 2htdp/image's `star` shape function because the name
 ;; conflicts with our own `star` struct from structs.rkt.
-;; We render background stars as circles, so the function isn't needed.
+;; (2htdp/image's `star` draws a decorative n-pointed star shape;
+;; our `star` struct stores a background star's position and brightness.)
+;; We render background stars as circles, so the shape function isn't used.
 (require (except-in 2htdp/image star))
 (require "structs.rkt")
 (require "constants.rkt")
@@ -89,7 +91,7 @@
 ;; Draw the goal as three concentric rings that pulse in and out.
 ;; The outermost ring is very transparent, creating a soft glow.
 (define (render-goal g tick bg)
-  (let* ([pulse  (+ (goal-radius g) (* 6.0 (sin (* PULSE-SPEED tick))))]
+  (let* ([pulse  (+ (goal-radius g) (* PULSE-AMPLITUDE (sin (* PULSE-SPEED tick))))]
          [r      (inexact->exact (round pulse))]
          ;; Three rings of decreasing opacity for a halo effect
          [ring1  (circle r        "outline" (rgba   0 255 100 210))]
@@ -197,7 +199,7 @@
   (let* ([pct       (/ fuel MAX-FUEL)]
          [bar-w     (max 1 (inexact->exact (round (* 148 pct))))]
          [bar-bg    (rectangle 148 10 "solid" (rgba 50 50 70 190))]
-         [fill-col  (if (> pct 0.25)
+         [fill-col  (if (> pct FUEL-WARNING-THRESHOLD)
                         (rgba  10 200  80 220)
                         (rgba 220  40  40 220))]
          [bar-fill  (rectangle bar-w 10 "solid" fill-col)]

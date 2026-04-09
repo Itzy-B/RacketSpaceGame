@@ -24,14 +24,14 @@
 
 ;; Create one exhaust particle at the ship's nozzle.
 ;;
-;; The nozzle is located 12 px behind the ship (opposite to the
-;; heading direction).  The exit velocity is mostly backward, with
-;; a fraction of the ship's own velocity inherited so the trail
-;; looks natural, plus a small random lateral spread.
+;; The nozzle is located SHIP-NOZZLE-OFFSET px behind the ship
+;; (opposite to the heading direction).  The exit velocity is mostly
+;; backward, with a fraction of the ship's own velocity inherited so
+;; the trail looks natural, plus a small random lateral spread.
 (define (make-exhaust-particle s)
   (let* ([dir         (angle->direction (ship-angle s))]
          ;; Nozzle position: step behind the ship centre
-         [nozzle      (vec2-add (ship-pos s) (vec2-scale dir -12.0))]
+         [nozzle      (vec2-add (ship-pos s) (vec2-scale dir (- SHIP-NOZZLE-OFFSET)))]
          ;; Base exit: opposite heading + partial ship velocity
          [base-vx     (+ (* (- (vec2-x dir)) PARTICLE-EXIT-SPEED)
                          (* (vec2-x (ship-vel s)) 0.3))]
@@ -48,16 +48,15 @@
 
 ;; Create one explosion particle at the ship's crash position.
 ;; Particles fly outward in random directions with random speeds.
-;; They live twice as long as exhaust particles for a dramatic burst.
+;; They live EXPLOSION-LIFETIME-MULT times longer than exhaust
+;; particles for a dramatic, sustained burst.
 (define (make-explosion-particle s)
   (let* ([angle  (* (random) 360.0)]
          [speed  (+ 1.0 (* (random) 4.0))]
          [dir    (angle->direction angle)]
-         [vel    (vec2-scale dir speed)])
-    (particle (ship-pos s)
-              vel
-              (* 2 PARTICLE-LIFE)
-              (* 2 PARTICLE-LIFE))))
+         [vel    (vec2-scale dir speed)]
+         [life   (* EXPLOSION-LIFETIME-MULT PARTICLE-LIFE)])
+    (particle (ship-pos s) vel life life)))
 
 ;; ================================================================
 ;; Particle Step
