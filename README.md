@@ -8,16 +8,16 @@ gravitational fields to reach the goal beacon on each of five levels.
 
 ## Visual Style
 
-* **Deep-space background** — black canvas with transparent nebula colour
+* **Deep-space background** - black canvas with transparent nebula colour
   blobs and 120 scattered stars.
-* **Glowing planets** — each planet has a soft atmospheric halo
+* **Glowing planets** - each planet has a soft atmospheric halo
   (layered transparent circles) around its solid coloured body.
-* **Pulsing goal beacon** — three concentric green rings that breathe in and
+* **Pulsing goal beacon** - three concentric green rings that breathe in and
   out every second.
-* **Exhaust trail** — yellow-to-red fading particles emitted from the nozzle
+* **Exhaust trail** - yellow-to-red fading particles emitted from the nozzle
   each tick you thrust.
-* **Explosion burst** — 28 particles burst outward on a crash.
-* **HUD** — fuel bar (turns red below 25 %), speed readout, and level counter.
+* **Explosion burst** - 28 particles burst outward on a crash.
+* **HUD** - fuel bar (turns red below 25 %), speed readout, and level counter.
 
 ---
 
@@ -36,7 +36,7 @@ gravitational fields to reach the goal beacon on each of five levels.
 
 Reach the **green pulsing ring** without crashing into a planet or flying
 off the edge of the screen.  You start each level with a full fuel tank
-(250 units).  Fuel is consumed only when thrusting — gravity is free.
+(250 units).  Fuel is consumed only when thrusting - gravity is free.
 
 ---
 
@@ -44,9 +44,9 @@ off the edge of the screen.  You start each level with a full fuel tank
 
 | # | Name | Description |
 |---|------|-------------|
-| 1 | Tutorial | One medium planet — learn the controls |
+| 1 | Tutorial | One medium planet - learn the controls |
 | 2 | Binary System | Two equal planets flank a central corridor |
-| 3 | Titan | One massive planet — use the gravitational slingshot |
+| 3 | Titan | One massive planet - use the gravitational slingshot |
 | 4 | Gauntlet | Five scattered asteroids to weave through |
 | 5 | Finale | Three large planets in a triangle formation |
 
@@ -67,7 +67,7 @@ the standard distribution).
 
 ```
 src/
-├── main.rkt        Entry point — big-bang game loop
+├── main.rkt        Entry point - big-bang game loop
 ├── constants.rkt   All numeric constants (screen size, physics, etc.)
 ├── structs.rkt     Immutable data structures (World, Ship, Planet, …)
 ├── physics.rkt     Vector math, Newtonian gravity, thrust, collision
@@ -83,20 +83,20 @@ src/
 
 The game is built on **purely-functional state**:
 
-* **Immutable structs** — every piece of state is a `struct` value.
+* **Immutable structs** - every piece of state is a `struct` value.
   Updates use `struct-copy` to produce a new value; nothing is ever
   mutated in place.
 
-* **`World → World` update** — `on-tick` is a plain pure function.
+* **`World → World` update** - `on-tick` is a plain pure function.
   The same world produces the same next-world every time.
 
-* **Higher-order list operations** — gravity accumulation uses `foldl`,
+* **Higher-order list operations** - gravity accumulation uses `foldl`,
   particle management uses `map` + `filter`, level setup uses `for/list`.
 
-* **Physics as pure math** — all gravity, thrust, and collision functions
+* **Physics as pure math** - all gravity, thrust, and collision functions
   are referentially transparent: given the same inputs, they return the
   same result with no side-effects.
 
-* **Data/code separation** — level layouts are plain data values
+* **Data/code separation** - level layouts are plain data values
   (no logic), consumed by a single `make-world-for-level` factory
   function that wires them into a ready-to-run `World`.
